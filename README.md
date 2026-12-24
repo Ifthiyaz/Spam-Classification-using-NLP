@@ -1,71 +1,50 @@
-# Spam-Classification-using-NLP
-"Spam Classification using NLP" builds SMS spam classifier using text preprocessing, TF-IDF vectorization, and a Naive Bayes model. It processes SMS data by cleaning, tokenizing, and stemming words, then trains the classifier to detect spam. Stages include data loading, preprocessing, training, evaluation to assess accuracy and model performance.
-
-This project focuses on building a simple spam classifier using Natural Language Processing (NLP) and Machine Learning techniques. The classifier is trained to distinguish between spam and non-spam (ham) SMS messages. 
-
-![](image.png)
-
-## Project Overview
-Spam detection is an important application in NLP, helping to filter unwanted messages. This project utilizes the Naive Bayes algorithm for classification, a popular choice for text classification problems.
-
-## Table of Contents
-- [Installation](#installation)
-- [Dataset](#dataset)
-- [Data Preprocessing](#data-preprocessing)
-- [Model Training](#model-training)
-- [Evaluation](#evaluation)
-- [Results](#results)
-- [Contributing](#contributing)
-- [License](#license)
-
-## Installation
-To run this project locally, ensure you have the following dependencies installed:
-- Python 3.x
-- NLTK
-- Pandas
-
 # Spam Classification using NLP
 
-This project builds a simple spam classifier using NLP and machine learning techniques, focused on identifying spam vs. ham (non-spam) messages. It preprocesses text data, converts it into numerical features, and trains a Naive Bayes classifier to distinguish between spam and non-spam messages.
+[![tests](https://github.com/Ifthiyaz/Spam-Classification-using-NLP/actions/workflows/tests.yml/badge.svg)](https://github.com/Ifthiyaz/Spam-Classification-using-NLP/actions/workflows/tests.yml)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Ifthiyaz/Spam-Classification-using-NLP/blob/main/Spam_Classification_using_NLP_.ipynb)
 
-## Dataset
-The dataset used is a collection of SMS messages labeled as spam or ham. The dataset should be saved in Google Drive for access within Google Colab.
+A small, readable SMS spam classifier in Python. The dataset is included, so you can run it in a few minutes.
 
-## Data Preprocessing
-The preprocessing steps include:
-1. **Data Loading**: Load the dataset from Google Drive.
-2. **Cleaning the Data**: Drop unnecessary columns and rename relevant columns for readability.
-3. **Removing Duplicates**: Ensure each message is unique.
-4. **Tokenization and Text Cleaning**:
-   - Convert text to lowercase.
-   - Tokenize words and remove non-alphanumeric characters.
-   - Remove stopwords (e.g., "the", "and").
-   - Apply stemming using Porter Stemmer to reduce words to their root forms.
-
-## Model Training
-1. **Text Vectorization**: Use TF-IDF (Term Frequency-Inverse Document Frequency) vectorizer to convert messages into numerical format.
-2. **Splitting the Data**: Divide data into training and test sets.
-3. **Training the Model**: Train a Multinomial Naive Bayes classifier for text classification.
-
-## Evaluation
-The model is evaluated on the test set using accuracy to measure its performance.
+![Messages go through a spam detector to the spam folder or the inbox](image.png)
 
 ## Results
-The classifier outputs an accuracy score that indicates its ability to distinguish between spam and non-spam messages.
 
-- **Accuracy Score**: Display the model's accuracy here.
-  ![Model Output Example](model_output.PNG)
+Both models were tested on the same 1,020 messages, which were not used for training:
 
-## Usage
-To use this project:
-1. Clone the repository.
-2. Place the dataset in the appropriate folder.
-3. Run the notebook on Google Colab or a similar environment with access to Google Drive.
+| | Baseline (words + Naive Bayes) | Model (letter patterns + logistic regression) |
+|---|---:|---:|
+| Spam caught | 82 of 120 (68%) | **110 of 120 (92%)** |
+| Real messages wrongly flagged | 0 of 900 | 5 of 900 |
+| Accuracy | 96.3% | 98.5% |
 
-## Contributing
+Accuracy hides the difference. Only 12% of the messages are spam, so always answering "not spam" already scores 88%.
 
-Please feel free to submit a Pull Request.
+## Run it
 
-## License
+```bash
+git clone https://github.com/Ifthiyaz/Spam-Classification-using-NLP
+cd Spam-Classification-using-NLP
+pip install -r requirements.txt
 
-This project is licensed under the MIT License.
+python spam_classifier.py "WINNER! Claim your free prize, call 09061701461 now"
+python spam_classifier.py --evaluate
+```
+
+Or open the [notebook in Google Colab](https://colab.research.google.com/github/Ifthiyaz/Spam-Classification-using-NLP/blob/main/Spam_Classification_using_NLP_.ipynb). It explains each step and needs no Google Drive setup.
+
+## How it works
+
+1. **Clean the data:** join messages that were split over several columns, and remove near-copies so the same message can't be in both training and testing.
+2. **Turn text into numbers:** TF-IDF on patterns of 2 to 5 letters. These also match spellings such as `txt` or `fr33`.
+3. **Classify:** logistic regression, weighted so the smaller spam class counts equally.
+
+## Limits
+
+- The messages are in English and many years old. The model can miss newer scams, such as fake bank or parcel messages. For example, it rates "Your bank account is locked. Verify at http://bit.ly/x" as not spam.
+- It's a learning project, not a security filter.
+
+## Data and license
+
+The messages come from the [SMS Spam Collection](https://doi.org/10.24432/C5CC84) by Tiago Almeida and José María Gómez Hidalgo (UCI Machine Learning Repository, CC BY 4.0). The code is under the [MIT License](LICENSE).
+
+Contributions are welcome. To run the tests: `pip install pytest`, then `pytest`.
